@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="An interactive beginner-friendly website to learn NLP next-word prediction using unigram, bigram, and trigram models." />
+  <title>NLP Next Word Predictor | Learn NLP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="NLP Lab home">
+      <span class="brand-mark">N</span>
+      <span>NLP<span class="brand-light">LAB</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#predictor">Predictor</a>
+      <a href="#learn">Learn NLP</a>
+      <a href="#dataset">Dataset</a>
+    </nav>
+    <a class="top-button" href="#predictor">Try it now <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> INTERACTIVE NLP MINI PROJECT</div>
+        <h1>What comes<br> <span>next?</span></h1>
+        <p class="hero-lead">Explore how computers predict the next word in a sentence using patterns learned from multiple sentences.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#predictor">Start predicting <span aria-hidden="true">→</span></a>
+          <a class="text-button" href="#learn">Explore the concepts</a>
+        </div>
+        <div class="hero-note"><span class="tiny-check">✓</span> Beginner friendly · No installation required</div>
+      </div>
+      <div class="hero-visual" aria-label="Illustration of a sentence being completed by an AI model">
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+        <div class="floating-tag tag-top">LANGUAGE MODEL <span>●</span></div>
+        <div class="prediction-card">
+          <div class="mini-label">COMPLETE THE SENTENCE</div>
+          <div class="sentence-line">Artificial intelligence <span class="cursor-block"></span></div>
+          <div class="suggestion-row"><span class="suggestion-number">01</span><strong>is</strong><span class="suggestion-bar"><i style="width:92%"></i></span><b>92%</b></div>
+          <div class="suggestion-row"><span class="suggestion-number">02</span><strong>helps</strong><span class="suggestion-bar"><i style="width:64%"></i></span><b>64%</b></div>
+          <div class="suggestion-row"><span class="suggestion-number">03</span><strong>changing</strong><span class="suggestion-bar"><i style="width:38%"></i></span><b>38%</b></div>
+          <div class="card-bottom"><span class="status-dot"></span> Learning from sentence patterns</div>
+        </div>
+        <div class="floating-tag tag-bottom">UNIGRAM · BIGRAM · TRIGRAM</div>
+        <div class="sparkle sparkle-one">✳</div><div class="sparkle sparkle-two">✦</div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Project overview">
+      <div><strong>3</strong><span>Prediction models</span></div>
+      <div><strong>01</strong><span>Interactive demo</span></div>
+      <div><strong>∞</strong><span>Sentences to experiment with</span></div>
+      <div class="strip-caption">A small project to understand a big idea in language technology.</div>
+    </section>
+
+    <section class="section predictor-section" id="predictor">
+      <div class="section-heading">
+        <div><div class="eyebrow">01 / HANDS-ON EXPERIMENT</div><h2>Try the next-word predictor</h2></div>
+        <p>Enter a phrase, choose a model, and see which words are most likely to come next based on the training sentences.</p>
+      </div>
+      <div class="workspace">
+        <div class="input-panel panel">
+          <div class="panel-topline"><span class="panel-kicker">YOUR INPUT</span><span class="live-label"><span></span> LIVE DEMO</span></div>
+          <label for="sentenceInput" class="field-label">Type a sentence or phrase</label>
+          <textarea id="sentenceInput" rows="3" placeholder="Example: I love">I love</textarea>
+          <div class="input-hint"><span>↳</span> Try using words from the sample dataset.</div>
+          <div class="model-select-wrap">
+            <label class="field-label" for="modelSelect">Prediction model</label>
+            <select id="modelSelect">
+              <option value="trigram">Trigram — previous 2 words</option>
+              <option value="bigram">Bigram — previous 1 word</option>
+              <option value="unigram">Unigram — most common words</option>
+            </select>
+          </div>
+          <div class="example-block">
+            <span class="field-label">QUICK EXAMPLES</span>
+            <div class="chips">
+              <button class="example-chip" data-example="I love">I love</button>
+              <button class="example-chip" data-example="machine learning">machine learning</button>
+              <button class="example-chip" data-example="natural language">natural language</button>
+            </div>
+          </div>
+          <button id="predictButton" class="primary-button predict-button">Predict next word <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div class="result-panel panel" aria-live="polite">
+          <div class="result-header"><div><span class="panel-kicker">PREDICTION OUTPUT</span><h3>Possible next words</h3></div><span class="spark-icon">✳</span></div>
+          <div id="resultContext" class="result-context">For: <strong>“I love”</strong></div>
+          <div id="predictionResults" class="prediction-results">
+            <div class="prediction-item"><span class="rank">01</span><span class="word">NLP</span><span class="result-meter"><i style="width:100%"></i></span><b>50%</b></div>
+            <div class="prediction-item"><span class="rank">02</span><span class="word">machine</span><span class="result-meter"><i style="width:70%"></i></span><b>33%</b></div>
+            <div class="prediction-item"><span class="rank">03</span><span class="word">AI</span><span class="result-meter"><i style="width:35%"></i></span><b>17%</b></div>
+          </div>
+          <div id="noPrediction" class="empty-state hidden"><span>⌕</span><strong>No matching pattern found</strong><p>Try another phrase or add more related sentences to your dataset.</p></div>
+          <div class="result-explain" id="resultExplain"><span class="explain-icon">i</span><span>The model looks for matching word patterns in the training sentences and ranks the words that followed them.</span></div>
+          <div class="model-foot"><span>MODEL USED</span><strong id="modelUsed">TRIGRAM</strong><span class="foot-divider"></span><span id="matchCount">3 matching patterns</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section learn-section" id="learn">
+      <div class="section-heading learn-heading">
+        <div><div class="eyebrow">02 / UNDERSTAND THE IDEA</div><h2>Meet the N-gram models</h2></div>
+        <p>An N-gram is a sequence of words. The model uses word sequences from the training text to estimate what might come next.</p>
+      </div>
+      <div class="model-cards">
+        <article class="model-card">
+          <div class="model-card-top"><span class="model-index">01</span><span class="model-type">BASELINE</span></div>
+          <h3>Unigram</h3><p>Looks at individual word frequency. It does not consider the words before the prediction.</p>
+          <div class="ngram-example"><span>the</span><span>AI</span><span>is</span><span>and</span></div>
+          <div class="model-card-foot">0 previous words</div>
+        </article>
+        <article class="model-card featured-model">
+          <div class="model-card-top"><span class="model-index">02</span><span class="model-type">CONTEXT OF 1</span></div>
+          <h3>Bigram</h3><p>Uses the previous one word to find which word commonly follows it.</p>
+          <div class="ngram-example"><span class="muted-word">I</span><span class="active-word">love</span><span class="next-word">NLP</span></div>
+          <div class="model-card-foot">1 previous word</div>
+        </article>
+        <article class="model-card">
+          <div class="model-card-top"><span class="model-index">03</span><span class="model-type">CONTEXT OF 2</span></div>
+          <h3>Trigram</h3><p>Uses the previous two words to find a more specific continuation.</p>
+          <div class="ngram-example"><span class="muted-word">I</span><span class="active-word">love</span><span class="next-word">NLP</span></div>
+          <div class="model-card-foot">2 previous words</div>
+        </article>
+      </div>
+      <div class="learning-note"><span class="note-symbol">✦</span><p><strong>Remember:</strong> These are simple frequency-based models. They learn from the sentences provided; they do not understand meaning like a human.</p></div>
+    </section>
+
+    <section class="section dataset-section" id="dataset">
+      <div class="section-heading">
+        <div><div class="eyebrow">03 / TRAIN YOUR OWN MINI MODEL</div><h2>Experiment with sentences</h2></div>
+        <p>Add or edit the training sentences. The website will rebuild its word patterns in your browser—no server or installation needed.</p>
+      </div>
+      <div class="dataset-layout">
+        <div class="dataset-editor panel">
+          <div class="dataset-header"><div><span class="panel-kicker">TRAINING DATASET</span><h3>Your sentence collection</h3></div><span class="edit-icon">✎</span></div>
+          <label for="datasetInput" class="field-label">One sentence per line</label>
+          <textarea id="datasetInput" class="dataset-textarea" rows="9" spellcheck="false"></textarea>
+          <div class="dataset-actions"><button id="resetDataset" class="secondary-button">Restore sample data</button><button id="trainButton" class="primary-button">Train model <span aria-hidden="true">→</span></button></div>
+          <div id="trainMessage" class="train-message" role="status">Sample dataset is ready.</div>
+        </div>
+        <div class="dataset-info">
+          <div class="dataset-info-card"><span class="info-icon">▤</span><div><strong id="sentenceCount">12</strong><span>Sentences</span></div></div>
+          <div class="dataset-info-card"><span class="info-icon">Aa</span><div><strong id="wordCount">0</strong><span>Word tokens</span></div></div>
+          <div class="dataset-info-card"><span class="info-icon">◈</span><div><strong id="vocabCount">0</strong><span>Unique words</span></div></div>
+          <div class="dataset-tip"><strong>What is training?</strong><p>The model reads all sentences, counts which words and word sequences occur, and uses those counts to rank possible next words.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-cta">
+      <div><div class="eyebrow">YOU'VE COMPLETED THE BASICS</div><h2>Small patterns.<br><span>Smarter predictions.</span></h2><p>Keep experimenting by changing the sentences and seeing how the predictions change.</p></div>
+      <a href="#predictor" class="light-button">Try another prediction <span aria-hidden="true">↗</span></a>
+      <div class="cta-decoration">NLP</div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">N</span><span>NLP<span class="brand-light">LAB</span></span></a><span>Next Word Prediction · NLP Mini Project</span><span>Built with HTML, CSS & JavaScript</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
